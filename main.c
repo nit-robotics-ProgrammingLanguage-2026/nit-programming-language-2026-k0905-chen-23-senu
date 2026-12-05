@@ -4,18 +4,21 @@
 int main(void)
 {
     char str[100];
-    int len;
-    int i;
-    char temp;
 
-    scanf("%s", str);
-    len = strlen(str);
+    if (scanf("%99s", str) != 1) {
+        return 0;
+    }
 
-    for (i = 0; i < len / 2; i++)
-    {
-        temp = str[i];
-        str[i] = str[len - 1 - i];
-        str[len - 1 - i] = temp;
+    char *left = str;
+    char *right = str + strlen(str) - 1;
+
+    while (left < right) {
+        char temp = *left;
+        *left = *right;
+        *right = temp;
+
+        left++;
+        right--;
     }
 
     printf("%s", str);
