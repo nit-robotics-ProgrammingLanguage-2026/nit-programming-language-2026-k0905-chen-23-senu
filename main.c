@@ -12,6 +12,7 @@ int main(void)
     char *left = str;
     char *right = str + strlen(str) - 1;
 
+    /* 両端の文字を交換し、中央に向かってポインタを進める。 */
     while (left < right) {
         char temp = *left;
         *left = *right;
